@@ -160,8 +160,31 @@ const AK=/^Lateral ankle sprain/,EL=/Tennis elbow/,DX=[
 [/ankle sprain|syndesmosis/i,'英文：踝部理學檢查（JoVE）','https://www.jove.com/v/10191/ankle-exam'],
 [EL,'英文：Cozen 測試',Y('qKSn_RNpSAE')],
 [/Patell|MCL|LCL|ACL/,'英文：膝部檢查清單（美國運動醫學會 AMSSM）','https://sportsmedref.amssm.org/physical-examination/knee-thigh/']];
-const card=(c,t,k)=>{const L=(n,u)=>`<a class="v" target="_blank" rel="noopener" href="${u}">${n}</a> `,S=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
-return `<details><summary>${fig(c.p)}<span>${t}${c[0]}<br><small>${c[5]}</small></span><span class="why"><b>何時用</b> ${c.w[0]}<br><b>目的</b> ${c.w[1]}</span></summary><p><b>準備：</b>${c[1]}</p><ol>${c[2].map(x=>`<li>${x}</li>`).join('')}</ol><p><b>檢查：</b>${c[3]}</p>${c.v.length?'<p><b>示範影片</b></p>'+c.v.map(x=>L(...x)).join(''):''}<p><b>評估影片（症狀位置與檢查）</b></p>${DX.filter(d=>d[0].test(c[5])).map(d=>L(d[1],d[2])).join('')}${L('中文搜尋評估',S(c[0]+' 症狀 疼痛位置 理學檢查'))}${L('Search assessment',S(c[5]+' symptoms assessment test'))}<p><b>找更多示範影片</b></p>${L('中文搜尋',S(c[0]+' '+(k==='white'?'白貼':'肌貼')+' 貼紮教學'))}${L('English search',S(c[4]+' tutorial'))}</details>`};
+// 圖文與影片資源：[比對(w=白貼,k=肌貼), 類型(a評估/d示範), 名稱, 網址]
+const PP='https://www.physio-pedia.com/',PQ='https://www.physique.co.uk/Videos/Video-Guides',TG='https://tapegeeks.com/blogs/news/';
+const RES=[
+[/Patell/,'a','Physiopedia：髕股疼痛（圖文）',PP+'Patellofemoral_Pain_Syndrome'],
+[/Patell/,'a','Physiopedia：前膝痛鑑別（圖文）',PP+'Anterior_Knee_Pain'],
+[/Tennis elbow/,'a','Physiopedia：外上髁炎（圖文）',PP+'Lateral_Epicondylitis'],
+[/Tennis elbow|Golfer|Achilles|IT band|supraspinatus/i,'a','Medscape：肌腱病變理學檢查（文字）','https://emedicine.medscape.com/article/809692-clinical'],
+[/Plantar|Low-Dye/,'a','Physiopedia：足底筋膜炎（圖文）',PP+'Plantar_Fasciitis'],
+[/ankle sprain|syndesmosis/i,'a','Physiopedia：踝扭傷（圖文）',PP+'Ankle_Sprain'],
+[/Eversion/,'a','Physiopedia：三角韌帶（圖文）',PP+'Medial_ankle_ligament'],
+[/ankle sprain|syndesmosis/i,'a','Aspetar 運動醫學期刊：踝扭傷診斷（圖文）','https://journal.aspetar.com/en/journals/volume-2-issue-2/ankle-sprain-diagnosis-and-therapy-starts-with-knowledge-of-anatomy'],
+[/Shin splints|Turf toe|ankle sprain/i,'a','AMBOSS：運動傷害總覽（文字）','https://www.amboss.com/us/knowledge/sports-injuries'],
+[/^w:.*(AC joint|Achilles|MCL|ACL|Wrist|Elbow hyper|Toe|Turf|Patellar tendon|ankle)/i,'d','Physique：球隊物理治療師貼紮影片（總覽頁）',PQ+'/Taping-Techniques'],
+[/Plantar|Achilles|Toe|Turf|swelling/i,'d','Physique：足部貼紮影片（總覽頁）',PQ+'/Foot'],
+[/^w:.*UCL/,'d','Physique × 英國田徑：肘內側貼紮影片',PQ+'/Taping-Techniques/Taping-for-Medial-Elbow-Support-British-Athletics-x-Physique'],
+[/^w:.*(Turf toe|Thumb|Low-Dye|ACL)/,'d','LiftClinic（加拿大）：評估加貼紮影片集','https://liftclinic.ca/blog/how-to-tape/'],
+[/^w:.*(MCL|Lateral ankle|instability|AC joint)/,'d','Gulf Physio：貼紮步驟（文字）','https://www.gulfphysio.com/injuries-and-treatments/rugby-taping-techniques-what-are-they-how/'],
+[/^k:.*(Neck|trapezius|Shoulder|posture|swelling|Quadriceps|Hamstring|IT band|Patell)/i,'d','TapeGeeks：各部位貼法步驟（圖文）',TG+'how-to-tape-different-areas-of-the-body'],
+[/^k:.*(Rotator|Shoulder|elbow|Carpal|Low back|Calf|Hamstring|Plantar|IT band)/i,'d','TapeGeeks：貼法速查表',TG+'kt-tape-application-chart'],
+[/^k:.*(Shoulder|Rotator|posture|biceps)/i,'d','Kinesiology Sports Tape：肩部貼法照片','https://kinesiologysportstape.com/pages/shoulder-pain'],
+[/^k:.*(biceps|Rhomboid|Neck|Rotator)/i,'d','ARES 貼紮指南（簡報圖解）','https://www.slideshare.net/slideshow/taping-guide/45869884']];
+const card=(c,t,k)=>{const L=(n,u)=>`<a class="v" target="_blank" rel="noopener" href="${u}">${n}</a> `,S=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q),
+key=k[0]+':'+c[5],pick=y=>RES.filter(r=>r[1]===y&&r[0].test(key)).map(r=>[r[2],r[3]]),
+block=(h,a)=>`<p><b>${h}</b></p>`+(a.length?a.map(x=>L(...x)).join(''):'<p>尚未找到直接連結，請看下方補充搜尋。</p>');
+return `<details><summary>${fig(c.p)}<span>${t}${c[0]}<br><small>${c[5]}</small></span><span class="why"><b>何時用</b> ${c.w[0]}<br><b>目的</b> ${c.w[1]}</span></summary><p><b>準備：</b>${c[1]}</p><ol>${c[2].map(x=>`<li>${x}</li>`).join('')}</ol><p><b>檢查：</b>${c[3]}</p>${block('評估資源（症狀位置與檢查）',[...DX.filter(d=>d[0].test(c[5])).map(d=>[d[1],d[2]]),...pick('a')])}${block('示範資源（影片與圖解）',[...c.v,...pick('d')])}<details><summary>補充：搜尋更多（含 FB、IG）</summary>${L('中文：評估',S(c[0]+' 症狀 理學檢查'))}${L('中文：貼紮',S(c[0]+' '+(k==='white'?'白貼':'肌貼')+' 貼紮教學'))}${L('English: assessment',S(c[5]+' assessment test'))}${L('English: taping',S(c[4]+' tutorial'))}${L('Google：FB／IG／醫院網站','https://www.google.com/search?q='+encodeURIComponent(c[0]+' 貼紮 (site:facebook.com OR site:instagram.com OR 醫院 OR 物理治療所)'))}</details></details>`};
 function show(){
  const key=location.hash.slice(1),s=D[key],app=document.getElementById('app');
  app.innerHTML=(s?`<a href="#home">回首頁</a><h1>${s.name}</h1><p>${s.intro}</p>`:`<h1>貼紮自學筆記</h1><p>選一種貼布，或直接搜尋。</p><p><b>怎麼選：</b>要限制某方向的活動、保護受傷構造，考慮白貼；要保留活動度、減輕不適或提供感覺提示，考慮肌貼。先評估並排除骨折等警訊，再決定要不要貼。</p>`)+`<input id="q" type="search" aria-label="關鍵字搜尋" placeholder="搜尋部位或症狀，例如：膝、足底、ankle"><div id="out"></div>`+safe;
