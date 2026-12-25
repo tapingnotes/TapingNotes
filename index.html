@@ -153,8 +153,15 @@ const BACK=['neck','trap','shB','tri','mid','low','si','glute','ham','kneeB','ca
 const fig=k=>{const [g,x,y,rx,ry,n,v,m,r=0]=Q[k],b=BACK.includes(k);
 const line=(c,a)=>typeof G[g]==='string'?(a?`<path d="${G[g]}" fill="#f6cba6" stroke="${c}" stroke-width="2"/>`:''):G[g].map(p=>`<path d="${p[0]}" stroke="${c}" stroke-width="${p[1]+a}"/>`).join('');
 return `<span class="fig"><svg viewBox="${v||'0 0 100 100'}" role="img" aria-label="${n}患部圖"><g${m?' transform="matrix(-1 0 0 1 100 0)"':''} fill="none" stroke-linecap="round" stroke-linejoin="round">${line('#6b4a35',3)}${line('#f6cba6',0)}${b&&g==='torso'?'<path d="M50 34V84" stroke="#6b4a35" stroke-dasharray="2 4"/>':''}<ellipse transform="rotate(${r} ${x} ${y})" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#e0342b" fill-opacity=".8"/></g></svg><small>${n}</small></span>`};
+const AK=/^Lateral ankle sprain/,EL=/Tennis elbow/,DX=[
+[AK,'英文：前抽屜與距骨傾斜測試',Y('1DB0CwBgBPA')],
+[AK,'英文：踝前抽屜測試',Y('H0_ZywwMTDg')],
+[AK,'英文：何時做前抽屜測試（物理治療師）',Y('NYfVFm5TMnc')],
+[/ankle sprain|syndesmosis/i,'英文：踝部理學檢查（JoVE）','https://www.jove.com/v/10191/ankle-exam'],
+[EL,'英文：Cozen 測試',Y('qKSn_RNpSAE')],
+[/Patell|MCL|LCL|ACL/,'英文：膝部檢查清單（美國運動醫學會 AMSSM）','https://sportsmedref.amssm.org/physical-examination/knee-thigh/']];
 const card=(c,t,k)=>{const L=(n,u)=>`<a class="v" target="_blank" rel="noopener" href="${u}">${n}</a> `,S=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
-return `<details><summary>${fig(c.p)}<span>${t}${c[0]}<br><small>${c[5]}</small></span><span class="why"><b>何時用</b> ${c.w[0]}<br><b>目的</b> ${c.w[1]}</span></summary><p><b>準備：</b>${c[1]}</p><ol>${c[2].map(x=>`<li>${x}</li>`).join('')}</ol><p><b>檢查：</b>${c[3]}</p>${c.v.length?'<p><b>示範影片</b></p>'+c.v.map(x=>L(...x)).join(''):''}<p><b>找更多影片</b></p>${L('中文搜尋',S(c[0]+' '+(k==='white'?'白貼':'肌貼')+' 貼紮教學'))}${L('English search',S(c[4]+' tutorial'))}</details>`};
+return `<details><summary>${fig(c.p)}<span>${t}${c[0]}<br><small>${c[5]}</small></span><span class="why"><b>何時用</b> ${c.w[0]}<br><b>目的</b> ${c.w[1]}</span></summary><p><b>準備：</b>${c[1]}</p><ol>${c[2].map(x=>`<li>${x}</li>`).join('')}</ol><p><b>檢查：</b>${c[3]}</p>${c.v.length?'<p><b>示範影片</b></p>'+c.v.map(x=>L(...x)).join(''):''}<p><b>評估影片（症狀位置與檢查）</b></p>${DX.filter(d=>d[0].test(c[5])).map(d=>L(d[1],d[2])).join('')}${L('中文搜尋評估',S(c[0]+' 症狀 疼痛位置 理學檢查'))}${L('Search assessment',S(c[5]+' symptoms assessment test'))}<p><b>找更多示範影片</b></p>${L('中文搜尋',S(c[0]+' '+(k==='white'?'白貼':'肌貼')+' 貼紮教學'))}${L('English search',S(c[4]+' tutorial'))}</details>`};
 function show(){
  const key=location.hash.slice(1),s=D[key],app=document.getElementById('app');
  app.innerHTML=(s?`<a href="#home">回首頁</a><h1>${s.name}</h1><p>${s.intro}</p>`:`<h1>貼紮自學筆記</h1><p>選一種貼布，或直接搜尋。</p><p><b>怎麼選：</b>要限制某方向的活動、保護受傷構造，考慮白貼；要保留活動度、減輕不適或提供感覺提示，考慮肌貼。先評估並排除骨折等警訊，再決定要不要貼。</p>`)+`<input id="q" type="search" aria-label="關鍵字搜尋" placeholder="搜尋部位或症狀，例如：膝、足底、ankle"><div id="out"></div>`+safe;
