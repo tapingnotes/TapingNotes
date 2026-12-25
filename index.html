@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>貼紮自學筆記</title>
+<meta name="claude:search" content="運動貼布（白貼）與肌內效貼布（肌貼）的自學網站。先選貼布類型，再用關鍵字搜尋或依症狀展開貼法步驟、注意事項與示範影片搜尋連結。適合物理治療學生複習。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#e8eef0;--card:#fff;--ink:#14262e;--sub:#4d626b;--white:#fbfaf4;--kt:#1763a6;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101a1f;--card:#1a282f;--ink:#e8f0f2;--sub:#a3b7bf;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101a1f;--card:#1a282f;--ink:#e8f0f2;--sub:#a3b7bf;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 'Noto Sans TC',system-ui,sans-serif}
+main{max-width:44rem;margin:auto;padding:1.5rem 1rem 3rem}
+h1{font-weight:900;font-size:2rem;margin:.5rem 0}
+p{color:var(--sub)}
+a{color:inherit}
+.tape{display:block;text-decoration:none;font-weight:900;font-size:1.5rem;padding:2rem 1.5rem;margin:1.25rem 0;border-radius:3px}
+.tape small{display:block;font-size:.95rem;font-weight:400}
+.w{background:var(--white);color:#14262e;border:2px dashed #8a9599;transform:rotate(-1deg)}
+.k{background:var(--kt);color:#fff;border-radius:2rem;transform:rotate(1deg)}
+details{background:var(--card);border-radius:6px;margin:.6rem 0;padding:0 1rem}
+summary{cursor:pointer;font-weight:700;padding:.6rem 0;display:flex;align-items:center;gap:.8rem}
+.fig{flex:none;width:72px;text-align:center;line-height:1.3}
+.fig svg{display:block;width:72px;height:72px}
+.fig small{font-weight:400;font-size:.75rem}
+details p{margin:.4rem 0}
+.v{display:inline-block;margin:.5rem 0 1rem;padding:.4rem .9rem;border:2px solid var(--ink);border-radius:4px;text-decoration:none;font-weight:700}
+input{width:100%;font:inherit;padding:.6rem .8rem;margin:.5rem 0;border:2px solid var(--ink);border-radius:4px;background:var(--card);color:var(--ink)}
+summary{flex-wrap:wrap}
+summary>span:nth-child(2){flex:1;min-width:8rem}
+.why{flex:1 1 100%;font-weight:400;font-size:.85rem;color:var(--sub)}
+@media(min-width:40rem){.why{flex:0 0 45%}}
+.note{border-left:5px solid #d99a00;padding-left:.9rem;margin-top:2rem}
+:focus-visible{outline:3px solid #d99a00;outline-offset:3px}
+</style></head><body><p role="note" style="margin:0;padding:.7rem 1rem;background:#ffe08a;color:#14262e;font-weight:700;text-align:center">物理治療學生自學筆記，非醫療建議。<br><span style="font-weight:400;font-size:.85rem">僅供學習。身體不適請就醫，勿自行依此貼紮。</span></p><main id="app"></main>
+<script>
+// [名稱, 準備姿勢, 步驟, 貼完檢查, 影片搜尋字]
+const D={
+white:{name:'運動貼布（白貼）',intro:'無彈性，用來限制關節活動、提供支撐。',list:[
+['踝關節外側扭傷','踝 90 度，略外翻。',['小腿下段與足中段貼固定貼布（anchor）','馬鐙貼 3 條：由內踝往下繞過足跟，拉向外踝','與馬鐙交錯貼馬蹄形貼布','8 字貼後加左右 heel lock','補滿空隙並收尾'],'內翻受限；腳趾顏色、感覺正常。','ankle taping lateral sprain'],
+['拇指掌指關節扭傷','手腕中立，拇指微屈、呈功能位。',['手腕貼固定貼布','由手腕出發，8 字繞過拇指根部（thumb spica）2–3 條，逐條重疊一半','回到手腕收尾'],'拇指過度外展、伸直受限，指尖血循正常。','thumb spica taping'],
+['手指側韌帶扭傷（併指貼）','手指微屈；先排除骨折與脫臼。',['兩指間墊紗布','近節指骨纏一圈固定兩指','中節指骨再纏一圈','避開指間關節'],'可屈伸，指尖不麻不紫。','buddy taping finger'],
+['腕關節過度伸直疼痛','手腕微屈，手指張開。',['手掌與前臂各貼固定貼布','掌側兩固定點間貼 I 形與交叉貼布，成扇形','再貼固定貼布蓋住兩端'],'伸直受限，虎口不勒。','wrist hyperextension taping'],
+['足弓塌陷／足底不適（Low-Dye）','踝中立。',['由第一蹠骨頭外緣繞足跟至第五蹠骨頭貼固定條','足底由外往內貼橫條，向上托住足弓，由足跟往前重疊','足背貼一條收尾，勿過緊'],'負重時足弓有支撐，腳趾血循正常。','low dye taping'],
+['膝內側副韌帶扭傷','膝屈約 20–30 度，足跟可墊高。',['大腿與小腿貼固定貼布','內側關節線上交叉貼 X 形數條','再加一條縱向支撐條','固定兩端；避開髕骨與膝後窩'],'外翻受限，遠端脈搏與感覺正常。','MCL knee taping']]},
+kinesio:{name:'肌內效貼布（肌貼）',intro:'有彈性。兩端固定點（錨）一律不加張力，貼完輕摩擦活化膠面。',list:[
+['髕股疼痛','膝屈曲，從大腿前側開始。',['Y 形貼布錨貼在股四頭肌遠端','兩尾沿髕骨內外緣包覆，張力約 15–25%','尾端在脛骨粗隆附近無張力收尾'],'蹲、上下樓梯時疼痛是否改變。','kinesio taping patellofemoral pain'],
+['網球肘（外上髁疼痛）','肘伸直、前臂旋前、手腕屈曲。',['I 形由手背腕部貼向外上髁，張力約 15–25%','短 I 形橫貼痛點，中段張力約 50%'],'握力與疼痛前後比較。','kinesio taping lateral epicondylitis'],
+['足底筋膜疼痛','踝背屈、腳趾伸直。',['扇形貼布錨在足跟，四尾往各趾根，張力約 25–50%','短 I 形橫貼足弓痛處，中段張力約 50%'],'下床第一步的疼痛是否改變。','kinesio taping plantar fasciitis'],
+['跟腱疼痛','俯臥，踝背屈。',['I 形錨在足跟底部','沿跟腱往小腿貼，中段張力約 25–50%','尾端無張力'],'踮腳時疼痛是否改變。','kinesio taping achilles tendinopathy'],
+['肩部疼痛（三角肌）','錨貼在三角肌粗隆。',['Y 形前尾：肩外展外旋，沿前三角肌貼向肩峰','後尾：肩水平內收內旋，沿後三角肌貼向肩峰','張力約 10–25%'],'抬手活動度與疼痛前後比較。','kinesio taping deltoid shoulder'],
+['上斜方肌緊繃','頸向對側側彎、略屈曲。',['I 或 Y 形錨在肩峰','沿上斜方肌貼向後髮際下方','張力約 15–25%'],'頸部活動是否較舒適。','kinesio taping upper trapezius'],
+['下背痠痛','軀幹前彎。',['兩條 I 形，錨在薦椎兩側','沿豎脊肌向上，張力約 10–25%'],'先排除麻、無力、大小便異常等警訊。','kinesio taping low back pain'],
+['急性腫脹（淋巴扇形貼）','患部在舒適下拉長。',['扇形貼布錨在腫脹處近端','細尾散開覆蓋腫脹區，張力約 0–15%','兩片可交錯成網狀'],'先排除骨折與深層靜脈栓塞。','kinesio taping edema fan']]}};
+const p=l=>{const a=l.split('|');return[a[0],a[1],a[2].split(';'),a[3],a[4]]};
+D.white.list.push(...`阿基里斯腱疼痛|俯臥，踝微蹠屈|小腿中段與足中段貼固定貼布;足底到小腿貼 2–3 條限制背屈;固定兩端|背屈受限，踮腳不勒|achilles rigid taping
+踝外翻扭傷（三角韌帶）|踝 90 度，略內翻|貼固定貼布;馬鐙由外踝往內踝拉;8 字與 heel lock|外翻受限|eversion ankle sprain taping
+高位踝扭傷|踝中立，先排除不穩定骨折|踝上方環繞脛腓骨加壓 2–3 條;每條重疊一半|走路疼痛改變，遠端血循|high ankle sprain taping
+前踝夾擠|踝輕微蹠屈|小腿與足部貼固定貼布;前側貼 X 形限制背屈|深蹲前側痛改變|anterior ankle impingement taping
+大腳趾扭傷（草皮趾）|大腳趾中立|足中段與大腳趾貼固定貼布;蹠側扇形條限制伸直;收尾|推蹬時伸直受限|turf toe taping
+拇趾外翻|拇趾輕拉回中立|拇趾與足中段貼固定貼布;內側貼 2–3 條牽引;收尾|趾尖血循|bunion taping
+腳趾併貼|先排除移位骨折|趾間墊紗布;與鄰趾纏兩圈|不麻不紫|buddy taping toe
+蹠骨痛|足放鬆|蹠骨頭近端放襯墊;前足環貼勿過緊|負重痛改變|metatarsalgia taping
+足跟脂肪墊疼痛|踝中立|由兩側向足跟下交叉貼，聚攏脂肪墊;跟後方固定|踩地痛改變|heel pad taping
+脛前內側疼痛|踝中立，先排除疲勞性骨折|由足弓斜向上纏至脛內側;小腿分段固定|跑跳痛改變|shin splints taping
+髕骨內側滑移（McConnell）|膝伸直放鬆|先貼低敏底布;由髕骨外緣向內拉貼硬貼布|下蹲痛改變|McConnell taping patella
+髕腱疼痛|膝微屈|髕腱中段橫向貼緊一條（不繞死整圈）|跳躍痛改變|patellar tendon strap taping
+前十字韌帶支持|膝屈 30 度|大腿小腿固定貼布;螺旋條由小腿繞向大腿;避開膝後窩|僅輔助，不能取代支架與訓練|ACL taping
+膝過度伸直|膝微屈|大腿小腿固定貼布;膝後貼 X 形，膝後窩墊襯|伸直受限、遠端脈搏正常|knee hyperextension taping
+膝外側副韌帶扭傷|膝屈 20–30 度|固定貼布;外側關節線 X 形加縱條;固定|內翻受限|LCL knee taping
+肩鎖關節扭傷|坐姿，手臂支撐上抬，乳頭加墊|胸前至上背貼固定貼布;跨肩鎖關節向下壓貼數條;固定|關節受壓支撐，手指血循|AC joint taping
+肩關節不穩（前向）|手臂微內收內旋|上臂固定貼布;由上臂前側向肩後上方貼數條|外展外旋受限|shoulder instability taping
+肘過度伸直|肘微屈，前臂旋後|上臂前臂固定貼布;肘前扇形交叉條;固定|伸直受限、橈動脈正常|elbow hyperextension taping
+肘內側副韌帶扭傷|肘屈約 20–30 度|固定貼布;內側 X 形加縱條|外翻受限|elbow UCL taping
+網球肘（硬貼布減壓）|肘微屈|痛點遠端斜向上提拉貼一條;勿環繞過緊|握力痛改變|tennis elbow deload taping
+腕尺側疼痛（TFCC）|前臂中立|腕部環貼 2 圈;尺側加一條支撐|旋轉痛改變|TFCC taping
+拇指根部腱鞘疼痛|拇指微外展|腕固定貼布;沿拇指橈側貼條限制尺偏;收尾|握拳尺偏受限|de quervain rigid taping
+手指過度伸直|指間關節微屈|兩節指骨固定圈;掌側貼 X 形|伸直受限|finger hyperextension taping
+攀岩指滑車支持|手指微屈|近節指骨貼 H 形或環貼;勿過緊|指尖血循|H taping pulley`.split('\n').map(p));
+D.kinesio.list.push(...`肱二頭肌長頭腱疼痛|肩伸展、肘伸直|Y 形由橈骨粗隆往肩前;張力 15–25%|屈肘抬手痛改變|kinesio biceps tendinitis
+旋轉肌袖（棘上肌）|頸對側屈，手背後|Y 或 I 形由肱骨大結節往肩胛棘上窩;張力 10–25%|外展痛改變|kinesio supraspinatus
+菱形肌／膏肓痛|雙手抱胸|I 形由肩胛內緣貼向胸椎;痛點加橫條約 50%|伸展時不適改變|kinesio rhomboid
+圓肩姿勢提醒|挺胸收肩胛|兩條由肩前往後下方貼至胸椎;張力約 25–50%|作為姿勢提醒|kinesio posture rounded shoulder
+胸小肌緊繃|肩外展外旋|由喙突往第 3–5 肋;張力 15–25%|呼吸與抬手舒適|kinesio pectoralis minor
+頸部痠痛（頸豎脊肌）|頸前屈|Y 形錨上胸椎;兩尾沿頸椎兩側往上，10–25%|低頭抬頭舒適度|kinesio neck pain
+肱三頭肌痠痛|肩屈曲、肘屈曲|Y 形由鷹嘴往腋下後方;15–25%|伸肘痛改變|kinesio triceps
+高爾夫球肘|肘伸直、旋後、腕伸直|I 形由掌側腕往內上髁;痛點橫條|握拳屈腕痛改變|kinesio golfer elbow
+腕隧道症狀|腕伸直、指伸直|由掌往內上髁貼 I 形;腕橫紋輕橫貼|麻感加重即撕除|kinesio carpal tunnel
+拇指根部腱鞘疼痛|拇指屈曲、腕尺偏|I 形由拇指背沿橈側往前臂;痛點橫條|拇指活動痛改變|kinesio de quervain
+腹直肌活化|仰臥腹部拉長|腹中線兩側各一條 I 形;10–35%|作為本體感覺提示|kinesio rectus abdominis
+薦髂關節區疼痛|軀幹前彎|痛點交叉貼 2–3 條 I 形，中段約 50%|起身痛改變|kinesio SI joint
+臀中肌|側臥，髖內收|Y 形由大轉子往髂嵴;15–35%|單腳站穩定度|kinesio gluteus medius
+梨狀肌區疼痛|側臥，髖屈曲內收|由大轉子往薦椎;15–25%|坐姿不適改變|kinesio piriformis
+膕旁肌拉傷（亞急性）|站姿前彎、膝伸直|Y 形由坐骨往膝後兩側;10–25%|伸展痛改變|kinesio hamstring
+股四頭肌痠痛|側臥或仰臥屈膝|Y 形由髂前下棘往髕骨;15–25%|屈膝舒適度|kinesio quadriceps
+內收肌拉傷|髖外展|I 形由股骨內側往恥骨;15–25%|夾腿痛改變|kinesio adductor
+髂脛束不適|側臥，髖內收|I 形由脛骨外側往髂嵴;15–25%|跑步外膝痛改變|kinesio IT band
+小腿肌痠痛／抽筋後|踝背屈、膝伸直|Y 形由足跟沿腓腸肌兩側往上;15–25%|踮腳舒適度|kinesio calf gastrocnemius
+脛前肌疼痛|踝蹠屈外翻|I 形由足內側楔骨往脛骨外側;15–25%|勾腳痛改變|kinesio tibialis anterior
+踝外側扭傷（亞急性）|踝 90 度|I 形由內踝過足跟向外踝上拉，50–75%;前側加支持條|僅輔助，不能取代支架|kinesio ankle sprain
+拇趾外翻|拇趾輕拉回中立|I 形由拇趾內側貼向足跟;25–50%|趾尖血循|kinesio bunion`.split('\n').map(p));
+const Y=i=>'https://www.youtube.com/watch?v='+i;
+const PL='https://www.youtube.com/playlist?list=PLTyMpdMrxx9PLWSkilcz6zYwPSIw_o8ba';
+const hand=['中文：手部白貼基礎 5 招',Y('zNfNXVMoFV0')],fs=['英文：拇指、手指、手腕（myPhysioSA）',Y('cd6qSlIfES0')],kn=['中文：膝痛、媽媽手、滑鼠手（生生優動）',Y('mkE7NipUW6A')],run=['中文：跑者膝、小腿、足底',Y('UY2TRPOeSW8')];
+const V={white:{
+0:[['中文：腳踝扭傷白貼',Y('SKwaIYdAATk')],['中文：防護員教包腳踝',Y('Tj3HhyfAP_w')],['英文：Henry Ford 防護員',Y('YEJRaL5jIoM')],['英文：外側扭傷（Physique）','https://www.physique.co.uk/Videos/Video-Guides/Taping-Techniques/Lateral-Ankle-Sprain-Taping-Technique']],
+1:[hand,['英文：Thumb spica（物理治療師）',Y('RXmV0mXmqps')],['英文：Thumb spica 兩種做法',Y('9C1ZgqNH8kA')],['英文：手腕加拇指',Y('J9RkkO8VSK0')]],
+2:[hand,['中文：手指挫傷（白貼 1:36 起）',Y('ytY2dsDCWbo')],fs],
+3:[hand,fs,['英文：拇指與手腕',Y('kFGuOkM0n2c')]],
+4:[['英文：播放清單，含 Low-Dye',PL]],
+15:[['英文：播放清單，含脛前內側疼痛',PL]],
+16:[['英文：McConnell 貼紮',Y('MEy__Vt1F60')]],
+17:[['中文：足膝白貼（含跳躍膝）',Y('RDwwySNfBPw')]]},
+kinesio:{
+0:[kn,['中文：膝痠痛與足底（運動治療師）',Y('XjcGvorPH78')],run],
+2:[['中文：足底筋膜炎貼法',Y('0pIvjR2d7g4')],['中文：KT 足底筋膜炎',Y('r0rTN2PeXh0')],['英文：Irish Physios',Y('e7hQgS3XiHs')],['英文：Dr. Phil Page',Y('oZgybPetXSU')]],
+16:[kn],17:[kn],26:[run],
+28:[['中文：防護員肌貼教學',Y('ZImSjUyUhbU')],['中文：保護腳踝',Y('V3Prx4Hc6YA')],['中文：三種包法（肌貼 2:17 起）',Y('dF9aG7X8bSI')]]}};
+["Lateral ankle sprain", "Thumb MCP joint sprain", "Finger collateral sprain (buddy taping)", "Wrist hyperextension pain", "Arch collapse / plantar pain (Low-Dye)", "Knee MCL sprain", "Achilles tendon pain", "Eversion ankle sprain (deltoid ligament)", "High ankle (syndesmosis) sprain", "Anterior ankle impingement", "Turf toe (big toe sprain)", "Hallux valgus / bunion", "Toe buddy taping", "Metatarsalgia", "Heel fat pad pain", "Shin splints (medial tibial stress)", "Patellar medial glide (McConnell)", "Patellar tendon pain", "ACL support", "Knee hyperextension", "Knee LCL sprain", "AC joint sprain", "Anterior shoulder instability", "Elbow hyperextension", "Elbow UCL sprain", "Tennis elbow (rigid deload)", "Ulnar wrist pain (TFCC)", "De Quervain tenosynovitis (rigid)", "Finger hyperextension", "Climber's finger pulley support"].forEach((e,i)=>D.white.list[i].push(e));
+["Patellofemoral pain", "Tennis elbow (lateral epicondylitis)", "Plantar fasciitis", "Achilles tendon pain", "Shoulder pain (deltoid)", "Upper trapezius tightness", "Low back pain", "Acute swelling (lymphatic fan)", "Long head of biceps pain", "Rotator cuff (supraspinatus)", "Rhomboid / interscapular pain", "Rounded shoulder posture", "Pectoralis minor tightness", "Neck pain (cervical extensors)", "Triceps soreness", "Golfer's elbow (medial epicondylitis)", "Carpal tunnel symptoms", "De Quervain tenosynovitis", "Rectus abdominis activation", "Sacroiliac joint pain", "Gluteus medius", "Piriformis pain", "Hamstring strain", "Quadriceps soreness", "Adductor strain", "IT band discomfort", "Calf soreness / after cramp", "Tibialis anterior pain", "Lateral ankle sprain (kinesio)", "Bunion (hallux valgus)"].forEach((e,i)=>D.kinesio.list[i].push(e));
+const add=(g,ids,n,u)=>ids.forEach(i=>V[g][i]=[...(V[g][i]||[]),[n,u]]);
+const UM='https://pressbooks.openedmb.ca/athletictherapy/',KA='https://www.kinesiologytaping.org.tw/single-post/2017/';
+add('white',[0,7],'英文教科書：踝貼紮（曼尼托巴大學）',UM+'?p=69');
+add('white',[1,2,3,4,23],'英文教科書含影片：請由目錄選章節（曼尼托巴大學）',UM);
+add('kinesio',[28],'中文：踝扭傷 3 招（中華肌內效協會）',KA+'02/20/球類運動易傷腳踝-3招對症貼紮');
+add('kinesio',[0],'中文：髕骨貼紮（中華肌內效協會）',KA+'03/16/預防髕骨外翻-2貼紮減少膝蓋傷害');
+add('kinesio',[26],'中文：小腿貼紮（中華肌內效協會）',KA+'01/24/沒暖身導致抽筋-兩招貼紮穩住你的小腿肚');
+add('kinesio',[6,16],'中文：上班族 3 招（中華肌內效協會）',KA+'03/16/上班族救星-3招貼紮解決開工症候群');
+add('kinesio',[23,26],'中文：跳躍下肢貼紮（中華肌內效協會）',KA+'03/03/加強彈跳力-2貼紮1訓練jump出不敗戰績');
+const safe='<div class="note"><b>貼之前</b><p>傷口、感染、皮膚脆弱、黏膠過敏、疑似骨折或脫臼、深層靜脈栓塞不可貼；惡性腫瘤、糖尿病周邊感覺差、懷孕等情況先諮詢醫師。麻、刺、發紫、發癢或更痛就立刻撕掉。</p><p>內容為學習筆記整理，張力與方向各派做法不同，肌貼療效證據也有限。請以授課老師與教科書為準，未經督導不要用於患者。</p></div>';
+// 部位卡通圖：每個部位由 [路徑, 粗細] 組成
+const G={
+hand:[['M50 72V96',24],['M50 58V70',32],['M39 56V26',10],['M49 54V15',10],['M59 56V21',10],['M67 62V36',9],['M38 72L18 50',12]],
+arm:[['M30 10L34 66',24],['M34 66L78 52',19],['M82 51L90 48',15]],
+leg:'M10 4C32 6 62 20 78 32C87 39 85 48 77 53C68 62 57 74 50 86L68 90C76 92 74 97 66 97L40 97C34 96 35 91 36 86C37 72 30 62 38 54C42 48 49 49 52 44C38 38 14 30 2 20Z',
+side:[['M40 6V68',23],['M36 77H44',23],['M42 76L76 82',20],['M78 83H86',13]],
+sole:[['M50 40C46 55 52 68 50 80',32],['M33 17h.1',14],['M47 13h.1',9],['M57 15h.1',9],['M66 19h.1',8],['M73 26h.1',7]],
+torso:[['M50 12h.1',20],['M50 18V34',13],['M27 38H73',16],['M50 40V86',42],['M24 40L13 82',13],['M76 40L87 82',13]],
+hips:[['M50 6V30',44],['M38 30L34 96',22],['M62 30L66 96',22]]};
+// 患部：[圖, x, y, 橫半徑, 直半徑, 標籤, 取景, 左右翻轉]
+const Q={thumb:['hand',26,59,7,11,'手'],thumbB:['hand',37,72,8,10,'手'],finger:['hand',49,34,6,9,'手指'],wrist:['hand',50,80,13,7,'手腕'],wristU:['hand',59,80,6,8,'手腕'],
+elbF:['arm',40,58,7,7,'手肘'],elbI:['arm',38,70,8,7,'手肘'],elbO:['arm',29,66,7,9,'手肘'],
+knee:['leg',77,42,6,9,'膝'],kneeI:['leg',68,42,9,9,'膝內側','',1],kneeO:['leg',68,42,9,9,'膝外側'],kneeB:['leg',54,45,7,6,'膝後'],patT:['leg',76,52,5,7,'髕腱'],shin:['leg',62,66,5,14,'小腿前','',0,35],shinI:['leg',56,66,5,14,'小腿內側','',1,35],calf:['leg',41,66,7,14,'小腿後','',0,5],
+ankO:['side',41,69,9,8,'足踝外側'],ankI:['side',41,69,9,8,'足踝內側','',1],ankF:['side',48,66,6,10,'足踝前'],ach:['side',32,62,5,13,'跟腱'],
+foot:['sole',50,58,10,15,'足底'],sole:['sole',50,64,9,22,'足底'],met:['sole',50,35,15,7,'前足'],heel:['sole',50,81,13,10,'足跟'],toeB:['sole',33,19,9,11,'拇趾'],toe:['sole',61,17,9,8,'腳趾'],
+neck:['torso',50,28,8,9,'頸','20 0 60 60'],trap:['torso',63,34,13,6,'上斜方','20 5 65 65'],ac:['torso',70,33,7,6,'肩鎖','40 10 55 55'],sh:['torso',76,41,9,11,'肩','40 12 55 55'],shB:['torso',76,41,9,11,'肩後','40 12 55 55'],bic:['torso',19,57,6,12,'上臂','0 25 60 60'],tri:['torso',81,57,6,12,'上臂後','40 25 60 60'],
+chest:['torso',62,46,11,9,'胸'],mid:['torso',50,48,8,14,'上背'],low:['torso',50,75,17,9,'下背'],si:['torso',60,83,7,7,'薦髂'],abd:['torso',50,68,10,17,'腹'],
+glute:['hips',37,24,11,11,'臀'],ham:['leg',29,28,18,6,'大腿後','',0,27],quad:['leg',45,17,18,6,'大腿前','',0,27],add:['leg',33,21,19,7,'大腿內側','',1,27],itb:['leg',44,26,28,4,'大腿外側','',0,27]};
+const P={white:'ankO thumb finger wrist sole kneeI ach ankI ankF ankF toeB toeB toe met heel shinI knee patT knee kneeB kneeO ac sh elbF elbI elbO wristU thumbB finger finger'.split(' '),
+kinesio:'knee elbO sole ach sh trap low ankO bic shB mid sh chest neck tri elbI wrist thumbB abd si glute glute ham quad add itb calf shin ankO toeB'.split(' ')};
+const BACK=['neck','trap','shB','tri','mid','low','si','glute','ham','kneeB','calf'];
+const fig=k=>{const [g,x,y,rx,ry,n,v,m,r=0]=Q[k],b=BACK.includes(k);
+const line=(c,a)=>typeof G[g]==='string'?(a?`<path d="${G[g]}" fill="#f6cba6" stroke="${c}" stroke-width="2"/>`:''):G[g].map(p=>`<path d="${p[0]}" stroke="${c}" stroke-width="${p[1]+a}"/>`).join('');
+return `<span class="fig"><svg viewBox="${v||'0 0 100 100'}" role="img" aria-label="${n}患部圖"><g${m?' transform="matrix(-1 0 0 1 100 0)"':''} fill="none" stroke-linecap="round" stroke-linejoin="round">${line('#6b4a35',3)}${line('#f6cba6',0)}${b&&g==='torso'?'<path d="M50 34V84" stroke="#6b4a35" stroke-dasharray="2 4"/>':''}<ellipse transform="rotate(${r} ${x} ${y})" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#e0342b" fill-opacity=".8"/></g></svg><small>${n}</small></span>`};
+const card=(c,t,k)=>{const L=(n,u)=>`<a class="v" target="_blank" rel="noopener" href="${u}">${n}</a> `,S=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+return `<details><summary>${fig(c.p)}<span>${t}${c[0]}<br><small>${c[5]}</small></span><span class="why"><b>何時用</b> ${c.w[0]}<br><b>目的</b> ${c.w[1]}</span></summary><p><b>準備：</b>${c[1]}</p><ol>${c[2].map(x=>`<li>${x}</li>`).join('')}</ol><p><b>檢查：</b>${c[3]}</p>${c.v.length?'<p><b>示範影片</b></p>'+c.v.map(x=>L(...x)).join(''):''}<p><b>找更多影片</b></p>${L('中文搜尋',S(c[0]+' '+(k==='white'?'白貼':'肌貼')+' 貼紮教學'))}${L('English search',S(c[4]+' tutorial'))}</details>`};
+function show(){
+ const key=location.hash.slice(1),s=D[key],app=document.getElementById('app');
+ app.innerHTML=(s?`<a href="#home">回首頁</a><h1>${s.name}</h1><p>${s.intro}</p>`:`<h1>貼紮自學筆記</h1><p>選一種貼布，或直接搜尋。</p><p><b>怎麼選：</b>要限制某方向的活動、保護受傷構造，考慮白貼；要保留活動度、減輕不適或提供感覺提示，考慮肌貼。先評估並排除骨折等警訊，再決定要不要貼。</p>`)+`<input id="q" type="search" aria-label="關鍵字搜尋" placeholder="搜尋部位或症狀，例如：膝、足底、ankle"><div id="out"></div>`+safe;
+ const q=document.getElementById('q'),out=document.getElementById('out');
+ const draw=()=>{
+  const w=q.value.toLowerCase().split(/\s+/).filter(Boolean);
+  if(!s&&!w.length){out.innerHTML=`<a class="tape w" href="#white">運動貼布（白貼）<small>限制活動、支撐關節</small></a><a class="tape k" href="#kinesio">肌貼（肌內效貼布）<small>有彈性、順著肌肉走</small></a>`;return}
+  let n=0,h='';
+  for(const [k,g] of Object.entries(D)){if(s&&k!==key)continue;
+   for(const c of g.list){const text=c.flat().join(' ').toLowerCase();
+    if(w.every(x=>text.includes(x))){n++;h+=card(c,s?'':(k==='white'?'白貼｜':'肌貼｜'),k)}}}
+  out.innerHTML=`<p>${n?`共 ${n} 項`:'找不到符合的項目，換個部位名稱試試。'}</p>`+h;
+ };
+ q.addEventListener('input',draw);draw();scrollTo(0,0);
+}
+for(const k in D)D[k].list.forEach((c,i)=>(c.p=P[k][i],c.v=V[k][i]||[]));
+const WHY={white:`內翻扭傷史，外踝前下方壓痛|限制內翻，防再扭
+拇指被扳開受傷，外展伸直會痛|限制拇指過度活動
+指側壓痛或側向受力痛|借鄰指支撐患指
+撐地或後彎時腕痛|限制背屈角度
+足弓塌、久站跑步足底痛|暫時托住足弓、分擔筋膜負荷
+膝受外翻力，內側壓痛|限制外翻、保護韌帶
+跟腱痛，踝背屈拉扯時加重|限制背屈、減少跟腱拉力
+外翻扭傷，內踝下方壓痛|限制外翻
+前下脛腓壓痛，足外旋會痛|穩定脛腓聯合
+深蹲時踝前側夾痛|限制背屈末端
+大腳趾過度上翹後蹠側痛|限制拇趾伸直
+拇趾內偏、內側突起處痛|引導拇趾回中立
+腳趾挫傷，已排除移位骨折|借鄰趾固定
+前足蹠骨頭下方負重痛|分散前足壓力
+足跟中央踩地痛|聚攏脂肪墊緩衝
+脛骨內緣運動後痛，非單點劇痛|減少足弓下塌的牽拉
+上下樓蹲下痛，髕骨偏外|暫時調整髕骨位置
+跳躍時髕骨下緣痛|分散髕腱負荷
+前側不穩史，重返運動時輔助|提供位置感與有限支持
+膝反張或伸直末端痛|限制過度伸直
+膝受內翻力，外側壓痛|限制內翻
+跌倒撞肩，肩鎖處壓痛|下壓支撐肩鎖關節
+外展外旋時有滑脫感|限制危險角度
+伸肘末端痛或受傷史|限制過度伸直
+投擲時肘內側痛或受外翻力|限制外翻
+握物提物時外上髁痛|減輕伸腕肌起點拉力
+腕尺側痛，旋轉撐地加重|穩定遠端橈尺關節
+拇指側腕痛，握拇指尺偏誘發|限制拇指與尺偏活動
+指間關節後扳受傷|限制伸直
+抓握岩點時指根掌側痛|貼近肌腱、分擔滑車負荷`.split('\n'),
+kinesio:`蹲、上下樓、久坐後膝前痛|減痛、提供髕骨感覺回饋
+抗阻伸腕或握力時外側肘痛|減痛、放鬆伸腕肌
+晨起第一步痛，跟骨內側壓痛|減痛、輕度支持足弓
+跑跳後跟腱僵痛|減痛、降低張力感
+抬手時肩外側痛痠|減痛、提供動作提示
+久坐用電腦肩頸緊|放鬆、降低緊繃感
+非特異性下背痠，無神經警訊|減痛、鼓勵活動
+急性腫脹瘀血，皮膚完整|促進淋巴回流（證據有限）
+屈肘抬肩時肩前痛，肌腱溝壓痛|減痛、降低肌腱負荷感
+外展中段弧痛|減痛、輔助抬手
+肩胛內側痠痛，久坐加重|放鬆、姿勢提示
+圓肩久坐姿勢|姿勢提醒，非矯正結構
+胸前緊、肩胛前傾|放鬆胸小肌
+低頭久後頸後痠|減痛、放鬆
+推撐訓練後上臂後側痠|舒緩痠痛
+抗阻屈腕時內側肘痛|減痛、放鬆屈腕肌
+夜麻、屈腕誘發麻（需先就醫評估）|舒緩不適，不能取代治療
+拇指側腕痛，抱嬰滑手機加重|減痛、提醒減少使用
+腹肌啟動差、訓練需提示|本體感覺提示
+骨盆後方單側痛，翻身起身加重|減痛、提供支持感
+單腳站骨盆下掉、外側臀痠|提示臀中肌出力
+久坐臀深部痛|減痛、放鬆
+拉傷急性期後，伸展仍痛|減痛、支持漸進活動
+大腿前側運動後痠痛|舒緩痠痛
+鼠蹊內側拉傷，夾腿痛|減痛、感覺支持
+跑步時膝外側痛|減痛（無法拉長髂脛束）
+抽筋後或訓練後小腿緊|放鬆、舒緩
+勾腳或下坡跑時脛前痛|減痛、降低負荷感
+扭傷後期不穩感，仍要活動|提升本體感覺
+拇趾外翻不適|輕度引導、減痛`.split('\n')};
+for(const k in D)D[k].list.forEach((c,i)=>c.w=WHY[k][i].split('|'));
+addEventListener('hashchange',show);show();
+</script></body></html>
